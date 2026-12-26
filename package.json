@@ -1,0 +1,27 @@
+{
+  "name": "zero-fateloom",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "zero·命运织机 — 横版沉浸式塔罗桌面（桌面优先原型）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

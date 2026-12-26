@@ -1,0 +1,32 @@
+﻿# dependencies / build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# editor/OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# local previews/screenshots and personal local files
+preview/
+opencode.json
+*.layout.json
+
+# local temp/misc folders with non-ascii names (desktop leftovers)
+�鵵(3)/
+�����ز�/
+
+# secrets (safety)
+.env
+.env.*
+*.pem
+*.key

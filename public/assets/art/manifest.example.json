@@ -1,0 +1,63 @@
+{
+  "$comment": "正式美术替换清单示例。把实际文件放到本目录（public/assets/art/），按需填写路径；未提供的键沿用当前程序矢量占位。",
+  "version": 1,
+  "artDirection": "深午夜蓝 / 酒红丝绒 / 古铜金线，左上暖烛光，古典神秘，统一矢量与手绘质感",
+  "assets": {
+    "cover_bg": "",
+    "table_bg_night-table": "",
+    "table_bg_velvet-dusk": "",
+    "table_bg_moss-oracle": "",
+    "card_back": "/assets/backs/back-loom-i.png",
+    "mascot_guide": "/assets/art/mascot-guide.png",
+    "box_closed": "/assets/art/box-closed.png",
+    "box_open": "",
+    "box_drawer": "/assets/art/box-drawer.png",
+    "audio": {
+      "license": "CC0 1.0 (Kenney.nl)",
+      "files": ["click", "confirm", "open-box", "take-deck", "shuffle", "deal", "flip", "complete", "error"]
+    },
+    "icons": {
+      "library": "",
+      "history": "",
+      "editor": "",
+      "settings": "",
+      "music": "",
+      "ai": ""
+    },
+    "decorations": {
+      "deco_compass": "",
+      "deco_feather": "",
+      "deco_candle": "",
+      "deco_crystal": "",
+      "deco_moon": "",
+      "deco_rose": "",
+      "deco_key": "",
+      "deco_hourglass": ""
+    },
+    "cards": {
+      "$comment": "键为 src/data/tarot.ts 中的 card.id，共 78 个；700×1200，7:12。示例：",
+      "major-00": "",
+      "major-01": "",
+      "major-02": "",
+      "major-03": "",
+      "major-04": "",
+      "major-05": "",
+      "major-06": "",
+      "major-07": "",
+      "major-08": "",
+      "major-09": "",
+      "major-10": "",
+      "major-11": "",
+      "major-12": "",
+      "major-13": "",
+      "major-14": "",
+      "major-15": "",
+      "major-16": "",
+      "major-17": "",
+      "major-18": "",
+      "major-19": "",
+      "major-20": "",
+      "major-21": ""
+    }
+  }
+}

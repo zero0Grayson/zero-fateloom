@@ -1,0 +1,18 @@
+Audio assets in this folder are from Kenney.nl packs, released under Creative Commons Zero (CC0 1.0):
+https://creativecommons.org/publicdomain/zero/1.0/
+Commercial use is allowed; credit is not required.
+
+Source pages:
+- Interface Sounds (1.0): https://kenney.nl/assets/interface-sounds
+  click.ogg  <- Audio/click_002.ogg
+  confirm.ogg <- Audio/confirmation_001.ogg (also used for save)
+  complete.ogg <- Audio/confirmation_002.ogg
+  error.ogg  <- Audio/error_001.ogg
+- Casino Audio (1.1): https://kenney.nl/assets/casino-audio
+  shuffle.ogg <- Audio/card-shuffle.ogg
+  deal.ogg <- Audio/card-place-1.ogg
+  open-box.ogg <- Audio/cards-pack-open-1.ogg
+  take-deck.ogg <- Audio/cards-pack-take-out-1.ogg
+  card-slide.ogg <- Audio/card-slide-3.ogg (reserved)
+- RPG Audio: https://kenney.nl/assets/rpg-audio
+  flip.ogg <- Audio/bookFlip1.ogg

@@ -1,0 +1,1107 @@
+/* ============================================================
+   v0.3：落地「方案 A · 示意图参考初稿」+ 真实 API 面板样式
+   （在 layout-editor.css 之后加载，只覆盖正式页面，不影响 ?dev=layout）
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   一、封面：大号引路人 + 4 个装饰 + 右移标题/标语/按钮 + 底部提示
+   ------------------------------------------------------------ */
+.cover-copy {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  transform: none;
+  z-index: auto;
+  pointer-events: none;
+}
+
+.cover-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cover-decor {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cover-decor-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.48));
+}
+
+.cover-mascot {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 30px rgba(220, 184, 115, 0.14));
+}
+
+.cover-mascot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+@keyframes coverMascotFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.8deg);
+  }
+}
+
+.app[data-motion='on'] .cover-mascot-svg {
+  animation: coverMascotFloat 7s ease-in-out infinite;
+}
+
+.cover-title-block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cover-title {
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(3px, 0.55vw, 10px);
+}
+
+.cover-title-zero {
+  font-size: clamp(46px, 6.9vw, 116px);
+}
+
+.cover-title-dot {
+  font-family: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+  font-size: clamp(24px, 3.3vw, 56px);
+  line-height: 1;
+  color: #f1cf8a;
+  text-shadow: 0 0 24px rgba(242, 199, 120, 0.6);
+  transform: translateY(-0.06em);
+}
+
+.cover-title-cn {
+  font-size: clamp(42px, 6.1vw, 102px);
+}
+
+.cover-en {
+  margin-top: clamp(3px, 0.9vh, 10px);
+  padding-left: 0.42em;
+  font-size: clamp(9px, 1.02vw, 14px);
+  letter-spacing: 0.42em;
+}
+
+.cover-tagline {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(13px, 1.9vw, 28px);
+  letter-spacing: 0.15em;
+  pointer-events: none;
+}
+
+.cover-actions {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.9vh, 9px);
+  margin: 0;
+  pointer-events: none;
+}
+
+.cover-actions > * {
+  pointer-events: auto;
+}
+
+.cover-actions .fate-button {
+  width: 100%;
+  max-width: 380px;
+  height: clamp(44px, 6.2vh, 60px);
+}
+
+.cover-actions .cover-resume {
+  width: 100%;
+  max-width: 100%;
+}
+
+.cover-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(9.5px, 0.9vw, 12px);
+  letter-spacing: 0.06em;
+  color: #e2d4bb;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+
+.cover-foot {
+  top: clamp(12px, 2.4vh, 24px);
+  bottom: auto;
+  z-index: 14;
+}
+
+.cover-foot-meta {
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: rgba(196, 183, 162, 0.76);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-height: 560px) {
+  .cover-title-zero {
+    font-size: clamp(38px, 6.3vw, 72px);
+  }
+
+  .cover-title-dot {
+    font-size: clamp(20px, 3vw, 34px);
+  }
+
+  .cover-title-cn {
+    font-size: clamp(34px, 5.6vw, 64px);
+  }
+
+  .cover-en {
+    margin-top: 1px;
+    font-size: 8.5px;
+    letter-spacing: 0.34em;
+  }
+
+  .cover-tagline {
+    font-size: clamp(12px, 1.85vw, 18px);
+    letter-spacing: 0.1em;
+  }
+
+  .cover-actions {
+    gap: 5px;
+  }
+
+  .cover-actions .fate-button {
+    height: 42px;
+    padding: 0 18px;
+  }
+
+  .cover-actions .fate-button-label {
+    font-size: clamp(14px, 1.7vw, 17px);
+  }
+
+  .cover-actions .cover-resume {
+    min-height: 36px;
+    padding: 3px 8px 3px 5px;
+  }
+
+  .cover-resume-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cover-resume-text strong {
+    font-size: 11px;
+  }
+
+  .cover-resume-text small {
+    font-size: 9.5px;
+    max-width: 200px;
+  }
+
+  .cover-foot {
+    top: 8px;
+  }
+
+  .cover-foot-meta {
+    font-size: 9.5px;
+  }
+
+  .cover-settings-link {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+
+  .cover-note {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ------------------------------------------------------------
+   二、主牌桌：按方案坐标定位（百分比 CSS 变量由 App.tsx 注入）
+   ------------------------------------------------------------ */
+.table-screen {
+  --tray-bottom: clamp(5px, 3vh, 32px);
+  --tray-bar-h: clamp(62px, 9.6vh, 92px);
+  display: block;
+}
+
+/* 顶栏改成整屏定位层，里面三块各自按百分比摆放，不再挤压牌阵 */
+.top-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  height: auto;
+  display: block;
+  padding: 0;
+  gap: 0;
+  background: linear-gradient(180deg, rgba(4, 7, 15, 0.82) 0, rgba(4, 7, 15, 0.28) 10%, transparent 18%);
+  pointer-events: none;
+}
+
+.top-hud > * {
+  pointer-events: auto;
+}
+
+.hud-brand {
+  position: absolute;
+  left: var(--brand-x);
+  top: var(--brand-y);
+  transform: translate(-50%, -50%);
+}
+
+.question-chip--display {
+  position: absolute;
+  left: var(--question-x);
+  top: var(--question-y);
+  width: var(--question-w);
+  max-width: none;
+  height: clamp(36px, 4.8vh, 44px);
+  transform: translate(-50%, -50%);
+  justify-self: auto;
+}
+
+.question-chip--display:hover {
+  transform: translate(-50%, calc(-50% - 1px));
+}
+
+.hud-icons {
+  position: absolute;
+  left: var(--nav-x);
+  right: auto;
+  top: var(--nav-y);
+  transform: translate(-50%, -50%);
+  justify-self: auto;
+}
+
+/* 轻提示浮在顶栏上方，避免和右上角功能按钮 / 问题气泡相碰（矮窗下改到问题气泡下方，见文末） */
+.toast {
+  top: clamp(8px, 1.5vh, 18px);
+}
+
+/* 牌阵舞台：方案 tb-spread / ai-spread */
+.playfield {
+  position: absolute;
+  left: var(--spread-x);
+  top: var(--spread-y);
+  width: var(--spread-w);
+  height: var(--spread-h);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 空牌桌提示：移到牌桌层，按方案 tb-empty 定位 */
+.empty-table {
+  position: absolute;
+  left: var(--empty-x);
+  top: var(--empty-y);
+  width: var(--empty-w);
+  height: var(--empty-h);
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  gap: clamp(2px, 0.6vh, 6px);
+  padding: 0;
+}
+
+.empty-table-mark {
+  width: clamp(32px, 3.2vw, 44px);
+  height: clamp(32px, 3.2vw, 44px);
+  font-size: clamp(14px, 1.6vw, 20px);
+}
+
+.empty-table strong {
+  font-size: clamp(13px, 1.45vw, 20px);
+}
+
+.empty-table p {
+  margin: 0;
+  max-width: 31em;
+  font-size: clamp(10px, 0.88vw, 12px);
+  line-height: 1.6;
+}
+
+/* 页面布局自带的桌面装饰（锅 candle / 罗盘；与桌面布置编辑器叠加） */
+.page-deco-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-deco {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--deco-rot, 0deg));
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
+}
+
+.page-deco-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.page-deco--candle {
+  left: var(--tb-candle-x);
+  top: var(--tb-candle-y);
+  width: var(--tb-candle-w);
+  height: var(--tb-candle-h);
+  --deco-rot: var(--tb-candle-rot);
+  opacity: 0.85;
+}
+
+.page-deco--compass {
+  left: var(--tb-compass-x);
+  top: var(--tb-compass-y);
+  width: var(--tb-compass-w);
+  height: var(--tb-compass-h);
+  --deco-rot: var(--tb-compass-rot);
+  opacity: 0.85;
+}
+
+/* 右侧牌盒：方案 tb-box / ai-box */
+.table-box-layer {
+  position: absolute;
+  left: var(--box-x);
+  top: var(--box-y);
+  right: auto;
+  width: var(--box-wp);
+  transform: translate(-50%, -50%);
+  z-index: 42;
+  gap: 3px;
+}
+
+/* 牌盒下方的状态小字与右下角大号引路人、提示气泡位置重叠；同一句提示已经由引路人气泡承担，这里不再显示。 */
+.table-box-layer .rail-hint {
+  display: none;
+}
+
+/* 底部牌义托盘：方案 tb-tray（贴底阈值内尽量贴合方案） */
+.tray--closed {
+  position: absolute;
+  left: var(--tray-x);
+  bottom: var(--tray-bottom);
+  width: var(--tray-w);
+  height: var(--tray-bar-h);
+  margin: 0;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  z-index: 55;
+}
+
+/* ------------------------------------------------------------
+   三、右下角大号引路人 + 只剩气泡的提示条
+   ------------------------------------------------------------ */
+.table-mascot {
+  position: absolute;
+  left: var(--mascot-x);
+  top: var(--mascot-y);
+  width: var(--mascot-w);
+  height: var(--mascot-h);
+  transform: translate(-50%, -50%);
+  z-index: 44;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 26px rgba(220, 184, 115, 0.12));
+  transition: left 0.35s var(--ease), top 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
+}
+
+.table-mascot svg,
+.table-mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  object-fit: contain;
+}
+
+.table-screen.is-ai-open .table-mascot {
+  z-index: 54;
+}
+
+/* 提示气泡（不再带小号头像）：放在大号引路人左侧，尾巴朝右指向引路人 */
+.guide-float {
+  left: auto;
+  right: calc(12.8% + min(6.8vw, 12.35vh) + 6px);
+  bottom: calc(var(--tray-bottom) + var(--tray-bar-h) + 1.6vh);
+  width: min(380px, 31vw);
+  z-index: 47;
+  pointer-events: none;
+}
+
+.guide-float .rail-guide {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.guide-float .guide-bubble {
+  width: 100%;
+  padding: 9px 13px 10px;
+  border-radius: 14px 14px 4px 14px;
+  background: rgba(8, 12, 24, 0.84);
+}
+
+.guide-float .guide-bubble::before {
+  left: auto;
+  right: -5px;
+  bottom: 12px;
+  border-left: 0;
+  border-bottom: 0;
+  border-right: 1px solid rgba(220, 184, 115, 0.26);
+  border-top: 1px solid rgba(220, 184, 115, 0.26);
+}
+
+.guide-float .guide-name {
+  margin-bottom: 3px;
+  font-size: 9.5px;
+}
+
+.guide-float .guide-text {
+  font-size: clamp(11px, 0.92vw, 12.5px);
+  line-height: 1.65;
+}
+
+/* ------------------------------------------------------------
+   四、AI 打开态：右侧竖向面板（方案 ai-panel）
+   ------------------------------------------------------------ */
+.tray--open {
+  position: absolute;
+  left: var(--ai-panel-x);
+  top: var(--ai-panel-y);
+  width: var(--ai-panel-w);
+  height: var(--ai-panel-h);
+  max-height: none;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  animation: aiPanelIn 0.34s cubic-bezier(0.2, 0.86, 0.25, 1) both;
+}
+
+@keyframes aiPanelIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 14px)) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.tray--open .tray-grip {
+  display: none;
+}
+
+.tray--open .chat-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'icon title'
+    'actions actions';
+  align-items: center;
+  gap: 5px 8px;
+  padding: 14px 13px 4px;
+}
+
+.tray--open .chat-title-icon {
+  grid-area: icon;
+}
+
+.tray--open .chat-title-text {
+  grid-area: title;
+}
+
+.tray--open .chat-head-actions {
+  grid-area: actions;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.tray--open .chat-disclaimer {
+  margin: 0 13px 6px;
+  padding: 5px 9px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.tray--open .chat-disclaimer.is-api {
+  border-color: rgba(142, 197, 162, 0.26);
+  background: rgba(142, 197, 162, 0.08);
+  color: #a9c6b3;
+}
+
+.tray--open .chat-disclaimer.is-error {
+  border-color: rgba(226, 137, 153, 0.32);
+  background: rgba(199, 109, 125, 0.1);
+  color: #eab0b9;
+}
+
+.tray--open .chat-body {
+  padding: 4px 13px 8px;
+}
+
+.tray--open .chat-empty {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 2px;
+}
+
+.tray--open .chat-empty-mascot {
+  width: 46px;
+  height: 46px;
+}
+
+.tray--open .chat-quick {
+  padding: 2px 13px 6px;
+}
+
+.tray--open .chat-composer {
+  padding: 7px 13px 12px;
+}
+
+.demo-badge.is-api {
+  border-color: rgba(142, 197, 162, 0.45);
+  background: rgba(142, 197, 162, 0.14);
+  color: #b9e0c7;
+}
+
+.demo-badge.is-fallback {
+  border-color: rgba(226, 137, 153, 0.5);
+  background: rgba(199, 109, 125, 0.2);
+  color: #ffc0c9;
+}
+
+.chat-streaming-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--gold);
+  animation: streamBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes streamBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.chat-stop {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 13px;
+  font-size: 12px;
+  border-color: rgba(226, 137, 153, 0.42);
+  color: #f4c3c9;
+}
+
+.chat-stop:hover {
+  border-color: rgba(226, 137, 153, 0.7);
+  background: rgba(199, 109, 125, 0.14);
+}
+
+/* ------------------------------------------------------------
+   七、AI 对话：来源标签 / 停止按钮 / 流式游标
+   ------------------------------------------------------------ */
+.chat-msg-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-source-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 197, 162, 0.4);
+  background: rgba(142, 197, 162, 0.12);
+  color: #b3dcc2;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.chat-copy:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.api-section h3 {
+  margin-bottom: 3px;
+}
+
+.api-section > p {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #948a78;
+}
+
+/* ------------------------------------------------------------
+   五、矮窗口 / 小屏横屏兜底（保证所有入口在屏幕内、不压住托盘）
+   ------------------------------------------------------------ */
+@media (max-height: 560px) {
+  .table-screen {
+    --tray-bottom: 10px;
+    --tray-bar-h: 60px;
+    --mascot-small: clamp(64px, 20vh, 104px);
+    --mascot-small-ai: clamp(56px, 17vh, 88px);
+  }
+
+  .table-box-layer {
+    top: 50%;
+    width: min(18vw, 22vh);
+  }
+
+  .guide-float .guide-bubble {
+    display: block;
+  }
+
+  .tray--closed {
+    height: var(--tray-bar-h);
+    bottom: var(--tray-bottom);
+    border-radius: 15px;
+  }
+
+  .top-hud {
+    background: linear-gradient(180deg, rgba(4, 7, 15, 0.8) 0, rgba(4, 7, 15, 0.24) 14%, transparent 26%);
+  }
+
+  .hud-brand {
+    left: var(--brand-x);
+    top: var(--brand-y);
+  }
+
+  .question-chip--display {
+    left: var(--question-x);
+    /* 矮窗里顶栏功能按钮与问题气泡同在画面上沿，向下让 4px 避免圆角相碰 */
+    top: calc(var(--question-y) + 4px);
+    width: var(--question-w);
+    height: 34px;
+  }
+
+  /* 矮窗里轻提示原本正好盖住问题气泡，改到问题气泡下方 */
+  .toast {
+    top: calc(20.3vh + 28px);
+  }
+
+  .empty-table {
+    left: 50%;
+    top: 48%;
+    width: 44%;
+    height: auto;
+    padding: 8px 6px;
+    transform: translate(-50%, -50%);
+    gap: 3px;
+  }
+
+  .empty-table-mark {
+    display: none;
+  }
+
+  .empty-table strong {
+    font-size: 13px;
+  }
+
+  .empty-table p {
+    font-size: 10px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .table-mascot {
+    left: auto;
+    right: 8px;
+    top: auto;
+    bottom: calc(var(--tray-bottom) + var(--tray-bar-h) + 4px);
+    width: var(--mascot-small);
+    height: var(--mascot-small);
+    transform: none;
+    z-index: 46;
+  }
+
+  .table-screen.is-ai-open .table-mascot {
+    left: var(--mascot-x);
+    right: auto;
+    top: 83%;
+    bottom: auto;
+    width: var(--mascot-small-ai);
+    height: var(--mascot-small-ai);
+    transform: translate(-50%, -50%);
+  }
+
+  .guide-float {
+    left: auto;
+    right: calc(8px + var(--mascot-small) + 8px);
+    bottom: calc(var(--tray-bottom) + var(--tray-bar-h) + 4px);
+    width: min(238px, 29vw);
+  }
+
+  .guide-float .guide-bubble {
+    padding: 5px 8px 6px;
+    border-radius: 10px 10px 4px 10px;
+  }
+
+  .guide-float .guide-name {
+    display: none;
+  }
+
+  .guide-float .guide-text {
+    font-size: 9.8px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .guide-float .guide-bubble::before {
+    bottom: 8px;
+  }
+
+  .tray--open {
+    top: var(--ai-panel-y);
+    height: var(--ai-panel-h);
+    border-radius: 15px;
+  }
+
+  .tray--open .chat-head {
+    gap: 4px 6px;
+    padding: 11px 10px 3px;
+  }
+
+  .tray--open .chat-head-actions {
+    gap: 3px;
+  }
+
+  .tray--open .chat-head-actions .btn-xs {
+    height: 23px;
+    padding: 0 6px;
+    font-size: 9.5px;
+    gap: 2px;
+  }
+
+  .tray--open .chat-body {
+    padding: 2px 10px 4px;
+  }
+
+  .tray--open .chat-quick {
+    padding: 1px 10px 4px;
+  }
+
+  .tray--open .chat-composer {
+    padding: 4px 10px 7px;
+  }
+
+  .tray--open .chat-composer input {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .tray--open .chat-send,
+  .chat-stop {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+
+  .tray--open .chat-send span {
+    display: none;
+  }
+
+  .tray--open .chat-msg .bubble {
+    padding: 5px 8px;
+    font-size: 10.8px;
+    line-height: 1.58;
+  }
+
+  .tray--open .chat-empty {
+    padding: 2px 0;
+    gap: 7px;
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+
+  .tray--open .chat-empty-mascot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .page-deco--candle {
+    opacity: 0.6;
+  }
+
+  .page-deco--compass {
+    opacity: 0.5;
+  }
+}
+
+@media (max-height: 400px) {
+  .guide-float .guide-text {
+    -webkit-line-clamp: 2;
+  }
+
+  .tray--open .chat-head {
+    padding-top: 9px;
+  }
+}
+
+/* ------------------------------------------------------------
+   六、设置弹窗：AI 接口设置表单
+   ------------------------------------------------------------ */
+.api-section {
+  border-color: rgba(142, 197, 162, 0.22);
+  background: linear-gradient(160deg, rgba(142, 197, 162, 0.06), rgba(8, 12, 24, 0.35) 55%);
+}
+
+.api-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.api-state-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 184, 115, 0.28);
+  background: rgba(220, 184, 115, 0.08);
+  color: #d9c7a6;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.api-state-pill.is-ready {
+  border-color: rgba(142, 197, 162, 0.46);
+  background: rgba(142, 197, 162, 0.13);
+  color: #b7dfc5;
+}
+
+.api-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.api-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 9px;
+}
+
+.api-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.api-field > span {
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: #bfb29c;
+}
+
+.api-field input[type='text'],
+.api-field input[type='password'],
+.api-field input[type='number'],
+.api-field select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(220, 184, 115, 0.24);
+  background: rgba(5, 8, 18, 0.66);
+  color: #f4e8d2;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.api-field input[type='text']:focus,
+.api-field input[type='password']:focus,
+.api-field input[type='number']:focus,
+.api-field select:focus {
+  border-color: rgba(220, 184, 115, 0.62);
+  box-shadow: 0 0 0 3px rgba(220, 184, 115, 0.1);
+}
+
+.api-field input:disabled,
+.api-field select:disabled {
+  opacity: 0.55;
+}
+
+.api-field small {
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #8f8574;
+}
+
+.api-model-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.api-model-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.api-model-row .btn {
+  flex: 0 0 auto;
+}
+
+.api-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.api-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #b7ab97;
+  cursor: pointer;
+}
+
+.api-check input {
+  margin-top: 2px;
+  accent-color: var(--gold);
+}
+
+.api-message {
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.api-message.is-ok {
+  border: 1px solid rgba(142, 197, 162, 0.34);
+  background: rgba(142, 197, 162, 0.1);
+  color: #b9dfc7;
+}
+
+.api-message.is-error {
+  border: 1px solid rgba(226, 137, 153, 0.36);
+  background: rgba(199, 109, 125, 0.12);
+  color: #f2b3bd;
+}
+
+.api-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.api-actions .api-spacer {
+  flex: 1 1 auto;
+}
+
+.api-footnote {
+  font-size: 10px;
+  line-height: 1.65;
+  color: #948a78;
+}
+
+.api-footnote strong {
+  color: #e3c891;
+}
+
+@media (max-height: 640px) {
+  .api-form {
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .api-field input[type='text'],
+  .api-field input[type='password'],
+  .api-field input[type='number'],
+  .api-field select {
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .api-field small {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .api-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
